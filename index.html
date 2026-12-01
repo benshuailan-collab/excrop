@@ -33,59 +33,80 @@
 
   <!-- Google 结构化标记 (Organization + WebSite + Product 修复版) -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://excrop.com/#organization",
-        "name": "Heneng International Trade Group (Shandong) Co., Ltd.",
-        "alternateName": "ExCrop",
-        "url": "https://excrop.com",
-        "logo": "https://excrop.com/images/china-garlic-farm.jpg",
-        "description": "China garlic supplier and exporter from Shandong, providing fresh garlic, normal white garlic, pure white garlic and dehydrated garlic products.",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Heze City",
-          "addressLocality": "Heze",
-          "addressRegion": "Shandong",
-          "addressCountry": "CN"
-        },
-        "contactPoint": {
-          "@type": "ContactPoint",
-          "telephone": "+86-136-5898-0612",
-          "contactType": "sales",
-          "email": "contact@excrop.com",
-          "availableLanguage": ["English", "Chinese", "Arabic", "Spanish", "Russian", "French", "Portuguese"]
-        },
-        "sameAs": [
-          "https://www.facebook.com/lanxiaoshuai",
-          "https://www.instagram.com/benshuailan"
+  
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://excrop.com/#organization",
+      "name": "Heneng International Trade Group (Shandong) Co., Ltd.",
+      "alternateName": "ExCrop",
+      "url": "https://excrop.com",
+      "logo": "https://excrop.com/images/china-garlic-farm.jpg",
+      "description": "China garlic supplier and exporter from Shandong, providing fresh garlic, normal white garlic, pure white garlic and dehydrated garlic products.",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Heze City",
+        "addressLocality": "Heze",
+        "addressRegion": "Shandong",
+        "addressCountry": "CN"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+86-136-5898-0612",
+        "contactType": "sales",
+        "email": "contact@excrop.com",
+        "availableLanguage": [
+          "English",
+          "Chinese",
+          "Arabic",
+          "Spanish",
+          "Russian",
+          "French",
+          "Portuguese"
         ]
       },
-      {
-        "@type": "WebSite",
-        "@id": "https://excrop.com/#website",
-        "url": "https://excrop.com",
-        "name": "ExCrop - China Garlic Supplier",
-        "publisher": {
-          "@id": "https://excrop.com/#organization"
-        }
-      },
-      {
-        "@type": "Product",
-        "@id": "https://excrop.com/#product",
-        "name": "Fresh Normal & Pure White Garlic Wholesale",
-        "image": "https://excrop.com/images/chinese-normal-white-garlic-55mm.jpg",
-        "description": "High-quality fresh Shandong garlic (Normal White & Pure White) in sizes 4.5cm-6.5cm+. Packed in mesh bags or cartons for cold storage export.",
-        "brand": {
-          "@type": "Brand",
-          "name": "ExCrop"
-        },
-        "url": "https://excrop.com/"
+      "sameAs": [
+        "https://www.facebook.com/lanxiaoshuai",
+        "https://www.instagram.com/benshuailan"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://excrop.com/#website",
+      "url": "https://excrop.com",
+      "name": "ExCrop - China Garlic Supplier",
+      "publisher": {
+        "@id": "https://excrop.com/#organization"
       }
-    ]
-  }
+    },
+    {
+      "@type": "Product",
+      "@id": "https://excrop.com/#product",
+      "name": "Fresh Normal & Pure White Garlic Wholesale",
+      "image": "https://excrop.com/images/chinese-normal-white-garlic-55mm.jpg",
+      "description": "High-quality fresh Shandong garlic (Normal White & Pure White) in sizes 4.5cm-6.5cm+. Packed in mesh bags or cartons for cold storage export.",
+      "brand": {
+        "@type": "Brand",
+        "name": "ExCrop"
+      },
+      "url": "https://excrop.com/",
+      "offers": {
+        "@type": "Offer",
+        "url": "https://excrop.com/garlic-price",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "itemCondition": "https://schema.org/NewCondition",
+        "seller": {
+          "@type": "Organization",
+          "name": "Heneng International Trade Group (Shandong) Co., Ltd."
+        }
+      }
+    }
+  ]
+}
+
   </script>
 
   <!-- Google Analytics 4 (GA4) -->
