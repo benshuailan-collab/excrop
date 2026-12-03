@@ -93,6 +93,7 @@ document.addEventListener('DOMContentLoaded', function() {
         email: formData.get('email'),
         message: formData.get('message'),
         fax_number_check: formData.get('fax_number_check'),
+        turnstile_token: formData.get('cf-turnstile-response'),
         page_url: window.location.href
       };
 
@@ -170,6 +171,7 @@ document.addEventListener('DOMContentLoaded', function() {
         email: g('Email'),
         message: detail,
         fax_number_check: g('fax_number_check'),
+        turnstile_token: g('cf-turnstile-response'),
         page_url: window.location.href
       };
 
