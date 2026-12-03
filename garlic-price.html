@@ -288,16 +288,18 @@
             <option value="">-- Select --</option>
             <option value="Normal White">Normal White Garlic</option>
             <option value="Pure White">Pure White Garlic</option>
-            <option value="Both">Both Varieties</option>
+            <option value="Red Skin">Red Skin Garlic</option>
+            <option value="All varieties">All Available Varieties</option>
           </select>
         </div>
         <div class="form-group">
           <label for="size">Size *</label>
           <select id="size" name="Size" required>
             <option value="">-- Select --</option>
+            <option value="4.5cm">4.5cm</option>
             <option value="5.0cm">5.0cm</option>
             <option value="5.5cm">5.5cm</option>
-            <option value="6.0cm+">6.0cm+</option>
+            <option value="6.0cm">6.0cm</option>
             <option value="6.5cm+">6.5cm+</option>
             <option value="Mixed">Mixed Sizes</option>
           </select>
@@ -310,8 +312,12 @@
             <option value="">-- Select --</option>
             <option value="2.5-20kg mesh bag">Mesh Bag (2.5–20kg)</option>
             <option value="10kg carton">10kg Carton</option>
-                        <option value="Custom">Custom Packaging</option>
+                        
           </select>
+        </div>
+        <div class="form-group">
+          <label for="quantity">Estimated Quantity</label>
+          <input type="text" id="quantity" name="Quantity" placeholder="e.g., 28 MT (1 x 40ft reefer)">
         </div>
         <div class="form-group">
           <label for="port">Destination Port *</label>
@@ -323,7 +329,7 @@
         <select id="terms" name="Incoterms">
           <option value="FOB Qingdao">FOB Qingdao</option>
           <option value="CIF">CIF (include freight)</option>
-          <option value="CNF">CNF (cost & freight)</option>
+          <option value="CFR">CFR (cost and freight)</option>
           <option value="Not sure">Not sure &mdash; please advise</option>
         </select>
       </div>
