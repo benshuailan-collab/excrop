@@ -1,6 +1,6 @@
 # ExCrop contact backend — deployment checklist
 
-This branch adds a Cloudflare Pages Function at `/api/contact` and a D1 migration. It is intentionally not deployed to the production branch.
+This branch adds a Cloudflare Pages Function at `/api/contact` and a D1 migration. The function and related front-end changes have been committed to the main branch. Production operation still depends on completing the Cloudflare bindings and secrets below.
 
 ## 1. Create a Cloudflare D1 database
 
@@ -28,12 +28,13 @@ The inquiry is saved to D1 even if email is not configured. To receive notificat
 - `NOTIFY_EMAIL` — notification destination (for example, the sales inbox you control).
 - `FROM_EMAIL` — a verified sender on a domain configured in Resend.
 - `IP_HASH_SALT` — a long random secret used to hash visitor IPs before storage.
+- `TURNSTILE_SECRET_KEY` — the secret key paired with the public Turnstile site key used in the website forms.
 
 Do not use an unverified sender address. Verify the sending domain with Resend first.
 
 ## 5. Deploy safely
 
-Review and merge this feature branch only after D1 and the email variables are configured. Cloudflare Pages deploys the production branch automatically; merging before bindings are ready will make the endpoint return a configuration error.
+Confirm that the Cloudflare Pages production branch is `main` and that D1 plus all required security secrets are configured. The API returns a configuration error until `DB`, `IP_HASH_SALT` and `TURNSTILE_SECRET_KEY` are available.
 
 ## 6. Test after deployment
 
