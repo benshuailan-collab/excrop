@@ -1,219 +1,215 @@
-// ===== Mobile Menu Toggle =====
-document.addEventListener('DOMContentLoaded', function() {
+// ExCrop website interactions and inquiry forms
+document.addEventListener('DOMContentLoaded', function () {
+  // Mobile navigation
   const menuToggle = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.nav');
   if (menuToggle && nav) {
-    menuToggle.addEventListener('click', function() {
-      nav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Open navigation menu');
+    menuToggle.addEventListener('click', function () {
+      const isOpen = nav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+    });
+    nav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        nav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') {
+        nav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }
     });
   }
 
-  // ===== Number Counter Animation =====
+  // Animated counters (with browser fallback)
   const counters = document.querySelectorAll('.stat-card__number');
-  const animateCounter = function(el) {
-    const target = +el.getAttribute('data-target');
-    const duration = 2000;
-    const step = target / (duration / 16);
-    let current = 0;
-    const update = function() {
-      current += step;
-      if (current < target) {
-        el.textContent = Math.floor(current).toLocaleString();
-        requestAnimationFrame(update);
-      } else {
-        el.textContent = target.toLocaleString();
-      }
-    };
-    update();
-  };
+  function animateCounter(el) {
+    if (el.dataset.animated === 'true') return;
+    el.dataset.animated = 'true';
+    const target = Number(el.getAttribute('data-target'));
+    if (!Number.isFinite(target)) return;
+    const duration = 1600;
+    const start = performance.now();
+    function update(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      el.textContent = Math.floor(target * progress).toLocaleString();
+      if (progress < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  }
+  if ('IntersectionObserver' in window) {
+    const counterObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.35 });
+    counters.forEach(function (counter) { counterObserver.observe(counter); });
+  } else {
+    counters.forEach(animateCounter);
+  }
 
-  const counterObserver = new IntersectionObserver(function(entries) {
-    entries.forEach(function(entry) {
-      if (entry.isIntersecting) {
-        animateCounter(entry.target);
-        counterObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.5 });
-
-  counters.forEach(function(c) { counterObserver.observe(c); });
-
-  // ===== Fade In Animation =====
+  // Fade-in animation (never hide content if observer is unavailable)
   const fadeElements = document.querySelectorAll('.fade-in');
-  const fadeObserver = new IntersectionObserver(function(entries) {
-    entries.forEach(function(entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        fadeObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1 });
+  if ('IntersectionObserver' in window) {
+    const fadeObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          fadeObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    fadeElements.forEach(function (el) { fadeObserver.observe(el); });
+  } else {
+    fadeElements.forEach(function (el) { el.classList.add('visible'); });
+  }
 
-  fadeElements.forEach(function(el) { fadeObserver.observe(el); });
-
-  // ===== FAQ Accordion =====
-  const faqHeaders = document.querySelectorAll('.faq-item__header');
-  faqHeaders.forEach(function(header) {
-    header.addEventListener('click', function() {
+  // FAQ accordion
+  document.querySelectorAll('.faq-item__header').forEach(function (header) {
+    header.addEventListener('click', function () {
       const item = header.parentElement;
-      item.classList.toggle('open');
+      const isOpen = item.classList.toggle('open');
+      header.setAttribute('aria-expanded', String(isOpen));
     });
   });
 
-  // ===== GA4 Conversion Event Tracking =====
+  // Analytics events
   function trackEvent(eventName, params) {
-    if (typeof gtag === 'function') {
-      gtag('event', eventName, params || {});
+    if (typeof window.gtag === 'function') window.gtag('event', eventName, params || {});
+  }
+  document.querySelectorAll('a[href*="wa.me"]').forEach(function (a) {
+    a.addEventListener('click', function () { trackEvent('contact', { method: 'WhatsApp' }); });
+  });
+  document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
+    a.addEventListener('click', function () { trackEvent('contact', { method: 'Email' }); });
+  });
+  document.querySelectorAll('.footer__social a[target="_blank"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      trackEvent('social_outbound', { social_network: (a.getAttribute('aria-label') || 'unknown').toLowerCase() });
+    });
+  });
+
+  function showFormError(form, message) {
+    let error = form.querySelector('.form-error');
+    if (!error) {
+      error = document.createElement('p');
+      error.className = 'form-error';
+      error.setAttribute('role', 'alert');
+      error.style.cssText = 'margin:14px 0 0;padding:12px 14px;border-radius:8px;background:#fff1f0;color:#9f241b;font-size:.92rem;';
+      form.appendChild(error);
+    }
+    error.textContent = message;
+  }
+
+  function setButtonLoading(button, loading, originalHTML) {
+    if (!button) return;
+    button.disabled = loading;
+    button.setAttribute('aria-busy', String(loading));
+    button.innerHTML = loading ? '<span class="css-spinner" aria-hidden="true"></span> Sending...' : originalHTML;
+  }
+
+  async function sendInquiry(form, data, button, originalHTML, successElement, eventType) {
+    const errorElement = form.querySelector('.form-error');
+    if (errorElement) errorElement.remove();
+    setButtonLoading(button, true, originalHTML);
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        credentials: 'same-origin',
+        body: JSON.stringify(data)
+      });
+      let result = {};
+      try { result = await response.json(); } catch (_) {}
+      if (!response.ok || !result.success) {
+        throw new Error(result.error || 'We could not send your inquiry. Please try again.');
+      }
+      trackEvent(eventType || 'generate_lead', { form_type: data.form_type, delivery: 'api' });
+      form.style.display = 'none';
+      if (successElement) {
+        successElement.classList.add('show');
+        successElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    } catch (error) {
+      showFormError(form, (error && error.message ? error.message : 'A network error occurred.') +
+        ' Please try again or contact contact@excrop.com / WhatsApp +86 136 5898 0612.');
+      setButtonLoading(button, false, originalHTML);
+      if (window.turnstile && form.querySelector('.cf-turnstile')) {
+        try { window.turnstile.reset(); } catch (_) {}
+      }
     }
   }
-  document.querySelectorAll('a[href*="wa.me"]').forEach(function(a) {
-    a.addEventListener('click', function() { trackEvent('contact', { method: 'WhatsApp' }); });
-  });
-  document.querySelectorAll('a[href^="mailto:"]').forEach(function(a) {
-    a.addEventListener('click', function() { trackEvent('contact', { method: 'Email' }); });
-  });
-  document.querySelectorAll('.footer__social a[target="_blank"]').forEach(function(a) {
-    a.addEventListener('click', function() { trackEvent('social_outbound', { social_network: (a.getAttribute('aria-label') || 'unknown').toLowerCase() }); });
-  });
 
-  // ===== Contact Form Submit via Cloudflare Worker =====
-  var contactForm = document.querySelector('#contactForm');
+  // General contact form
+  const contactForm = document.querySelector('#contactForm');
   if (contactForm) {
-    contactForm.addEventListener('submit', function(e) {
-      e.preventDefault();
-
-      var submitBtn = contactForm.querySelector('button[type="submit"]');
-      var originalText = submitBtn.innerHTML;
-      submitBtn.innerHTML = '<span class="css-spinner"></span> Sending...';
-      submitBtn.disabled = true;
-
-      var formData = new FormData(contactForm);
-      var data = {
-        name: formData.get('name'),
-        email: formData.get('email'),
-        message: formData.get('message'),
-        fax_number_check: formData.get('fax_number_check'),
-        page_url: window.location.href
-      };
-
-      fetch('/api/contact', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(data)
-      })
-      .then(function(response) {
-        if (!response.ok) {
-          return response.text().then(function(text) {
-            throw new Error('Server returned ' + response.status + ': ' + text);
-          });
-        }
-        return response.json();
-      })
-      .then(function(result) {
-        if (result.success) {
-          var success = document.querySelector('.form-success');
-          if (success) {
-            success.classList.add('show');
-            contactForm.style.display = 'none';
-            setTimeout(function() {
-              success.scrollIntoView({ behavior: 'smooth' });
-            }, 100);
-          }
-        } else {
-          throw new Error(result.error || 'Server reported failure');
-        }
-      })
-      .catch(function(error) {
-        var errMsg = error && error.message ? error.message : 'Unknown error';
-        var subject = encodeURIComponent('New Inquiry from ' + (data.name || 'Website Visitor'));
-        var body = encodeURIComponent(
-          'Contact Person: ' + (data.name || '') + '\n' +
-          'Email: ' + (data.email || '') + '\n' +
-          'Message:\n' + (data.message || '') + '\n\n' +
-          '---\nSent from ExCrop website contact form'
-        );
-        var mailto = 'mailto:contact@excrop.com?subject=' + subject + '&body=' + body;
-        alert('Network error: ' + errMsg + '\n\nPlease click OK to send your inquiry via email directly, or email us at contact@excrop.com');
-        window.location.href = mailto;
-        submitBtn.innerHTML = originalText;
-        submitBtn.disabled = false;
-      });
+    contactForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (!contactForm.reportValidity()) return;
+      const formData = new FormData(contactForm);
+      const data = Object.fromEntries(formData.entries());
+      data.form_type = 'contact';
+      data.page_url = window.location.href;
+      const button = contactForm.querySelector('button[type="submit"]');
+      const originalHTML = button ? button.innerHTML : 'Send Inquiry';
+      sendInquiry(contactForm, data, button, originalHTML,
+        document.querySelector('.form-success'), 'generate_lead');
     });
   }
 
-  // ===== Price Page Quote Form (garlic-price.html) -> D1 backend =====
-  var quoteForm = document.querySelector('#quoteForm');
+  // Garlic price quote form
+  const quoteForm = document.querySelector('#quoteForm');
   if (quoteForm) {
-    quoteForm.addEventListener('submit', function(e) {
-      e.preventDefault();
-      var qBtn = quoteForm.querySelector('button[type="submit"]');
-      var qOrig = qBtn.innerHTML;
-      qBtn.innerHTML = '<span class="css-spinner"></span> Sending...';
-      qBtn.disabled = true;
-
-      var f = new FormData(quoteForm);
-      var g = function(k) { return (f.get(k) || '').toString().trim(); };
-      var detail = [
-        'Company: ' + g('Company'),
-        'Phone / WhatsApp: ' + g('Phone'),
-        'Garlic Variety: ' + g('Variety'),
-        'Size: ' + g('Size'),
-        'Packing: ' + g('Packing'),
-        'Destination Port: ' + g('Destination_Port'),
-        'Incoterms: ' + g('Incoterms'),
-        'Additional Requirements: ' + g('Message')
+    quoteForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (!quoteForm.reportValidity()) return;
+      const formData = new FormData(quoteForm);
+      const get = function (key) { return String(formData.get(key) || '').trim(); };
+      const detail = [
+        'Company: ' + get('Company'),
+        'Phone / WhatsApp: ' + get('Phone'),
+        'Garlic Variety: ' + get('Variety'),
+        'Size: ' + get('Size'),
+        'Packing: ' + get('Packing'),
+        'Destination Port: ' + get('Destination_Port'),
+        'Incoterms: ' + get('Incoterms'),
+        'Additional Requirements: ' + get('Message')
       ].join('\n');
-      var qData = {
-        name: g('Name'),
-        email: g('Email'),
+      const data = {
+        name: get('Name'),
+        email: get('Email'),
         message: detail,
-        fax_number_check: g('fax_number_check'),
-        page_url: window.location.href
+        company: get('Company'),
+        whatsapp: get('Phone'),
+        product: get('Variety'),
+        size: get('Size'),
+        packing: get('Packing'),
+        destination: get('Destination_Port'),
+        incoterm: get('Incoterms'),
+        fax_number_check: get('fax_number_check'),
+        'cf-turnstile-response': get('cf-turnstile-response'),
+        page_url: window.location.href,
+        form_type: 'price_quote'
       };
-
-      fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(qData)
-      })
-      .then(function(response) {
-        if (!response.ok) {
-          return response.text().then(function(text) {
-            throw new Error('Server returned ' + response.status + ': ' + text);
-          });
-        }
-        return response.json();
-      })
-      .then(function(result) {
-        if (!result.success) { throw new Error(result.error || 'Server reported failure'); }
-        trackEvent('generate_lead', { form_type: 'price_quote', delivery: 'api' });
-        quoteForm.style.display = 'none';
-        var qSuccess = document.querySelector('#quoteSuccess');
-        if (qSuccess) {
-          qSuccess.classList.add('show');
-          setTimeout(function() { qSuccess.scrollIntoView({ behavior: 'smooth' }); }, 100);
-        }
-      })
-      .catch(function(error) {
-        var errMsg = error && error.message ? error.message : 'Unknown error';
-        var subject = encodeURIComponent('Garlic Price Quote Request from ' + (qData.name || 'Website Visitor'));
-        var mailto = 'mailto:contact@excrop.com?subject=' + subject + '&body=' + encodeURIComponent(detail + '\n\nContact: ' + qData.name + '\nEmail: ' + qData.email);
-        trackEvent('generate_lead', { form_type: 'price_quote', delivery: 'mailto_fallback' });
-        alert('Network error: ' + errMsg + '\n\nPlease click OK to send your request via email directly, or email us at contact@excrop.com');
-        window.location.href = mailto;
-        qBtn.innerHTML = qOrig;
-        qBtn.disabled = false;
-      });
+      const button = quoteForm.querySelector('button[type="submit"]');
+      const originalHTML = button ? button.innerHTML : 'Send Quote Request';
+      sendInquiry(quoteForm, data, button, originalHTML,
+        document.querySelector('#quoteSuccess'), 'generate_lead');
     });
   }
 
-  // ===== Active Nav Link =====
-  const currentPage = window.location.pathname.split('/').pop() || 'index.html';
-  document.querySelectorAll('.nav a').forEach(function(link) {
-    const href = link.getAttribute('href');
-    if (href === currentPage || (currentPage === '' && href === 'index.html')) {
+  // Active navigation link (normalize extension and trailing slash)
+  const currentPage = window.location.pathname.replace(/\/$/, '').split('/').pop() || 'index';
+  document.querySelectorAll('.nav a').forEach(function (link) {
+    const href = (link.getAttribute('href') || '').replace(/\/$/, '').split('/').pop();
+    if (href && (href === currentPage || href.replace(/\.html$/, '') === currentPage.replace(/\.html$/, ''))) {
       link.classList.add('active');
     }
   });
