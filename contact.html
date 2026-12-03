@@ -55,12 +55,15 @@
   gtag('config', 'G-ZZ1KXW6KCJ');
   /* ga4-active */
 </script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="apple-touch-icon" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <style>
+    .turnstile-wrap { display:flex; justify-content:flex-start; overflow:hidden; }
+    @media (max-width: 420px) { .contact-info, .contact-form { padding:22px 18px; } }
     .icon { width: 1em; height: 1em; display: inline-block; vertical-align: middle; fill: currentColor; flex-shrink: 0; }
   </style>
 </head>
@@ -192,6 +195,7 @@
             <label>Message</label>
             <textarea name="message" placeholder="Your message"></textarea>
           </div>
+          <div class="form-group turnstile-wrap"><div class="cf-turnstile" data-sitekey="0x4AAAAAAGdp4B5yZB6hFzNc"></div></div>
           <button type="submit" class="btn btn--primary btn--lg" style="width: 100%; justify-content: center;">
             Send Inquiry <svg class="icon " viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
           </button>
