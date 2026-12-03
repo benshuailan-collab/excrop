@@ -178,6 +178,7 @@ document.addEventListener('DOMContentLoaded', function () {
         'Garlic Variety: ' + get('Variety'),
         'Size: ' + get('Size'),
         'Packing: ' + get('Packing'),
+        'Quantity: ' + get('Quantity'),
         'Destination Port: ' + get('Destination_Port'),
         'Incoterms: ' + get('Incoterms'),
         'Additional Requirements: ' + get('Message')
@@ -191,6 +192,7 @@ document.addEventListener('DOMContentLoaded', function () {
         product: get('Variety'),
         size: get('Size'),
         packing: get('Packing'),
+        quantity: get('Quantity'),
         destination: get('Destination_Port'),
         incoterm: get('Incoterms'),
         fax_number_check: get('fax_number_check'),
