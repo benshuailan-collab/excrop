@@ -2,10 +2,9 @@
 
 This branch adds a Cloudflare Pages Function at `/api/contact` and a D1 migration. The function and related front-end changes have been committed to the main branch. Production operation still depends on completing the Cloudflare bindings and secrets below.
 
-## 1. Create a Cloudflare D1 database
+## 1. Confirm the existing Cloudflare D1 database
 
-In Cloudflare Dashboard, open **Workers & Pages → D1 SQL Database → Create database**.
-Use the name `excrop-db`. Copy the database ID.
+The intended database is already named `excrop-db`. In Cloudflare Dashboard, open **Workers & Pages → D1 SQL Database** and confirm that this database exists in the same Cloudflare account as the `excrop` Pages project. Do not create a duplicate if it is already present. If it is missing, create it with the name `excrop-db`.
 
 ## 2. Apply the migration
 
