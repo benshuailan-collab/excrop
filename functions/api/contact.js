@@ -34,7 +34,7 @@ async function verifyTurnstile(token, secret, ip) {
 
 export async function onRequestPost({ request, env }) {
   if (!env.DB) return json({ success: false, error: "Inquiry storage is not configured." }, 503);
-  if (!env.IP_HASH_SALT) return json({ success: false, error: "Contact API security configuration is incomplete." }, 503);
+  if (!env.IP_HASH_SALT || !env.TURNSTILE_SECRET_KEY) return json({ success: false, error: "Contact API security configuration is incomplete." }, 503);
 
   const origin = request.headers.get("Origin");
   if (origin) {
@@ -54,12 +54,19 @@ export async function onRequestPost({ request, env }) {
     return json({ success: false, error: "Content-Type must be application/json." }, 415);
   }
 
-  const length = Number(request.headers.get("content-length") || 0);
-  if (length > 12000) return json({ success: false, error: "Request is too large." }, 413);
+  let rawBody;
+  try {
+    rawBody = await request.text();
+  } catch {
+    return json({ success: false, error: "Invalid request body." }, 400);
+  }
+  if (new TextEncoder().encode(rawBody).byteLength > 12000) {
+    return json({ success: false, error: "Request is too large." }, 413);
+  }
 
   let body;
   try {
-    body = await request.json();
+    body = JSON.parse(rawBody);
   } catch {
     return json({ success: false, error: "Invalid request body." }, 400);
   }
@@ -91,11 +98,9 @@ export async function onRequestPost({ request, env }) {
   if (message.length > 5000) return json({ success: false, error: "Message must be 5,000 characters or fewer." }, 400);
 
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-  if (env.TURNSTILE_SECRET_KEY) {
-    const token = text(body["cf-turnstile-response"], 2048);
-    const verified = await verifyTurnstile(token, env.TURNSTILE_SECRET_KEY, ip);
-    if (!verified) return json({ success: false, error: "Security check failed. Please complete the verification and try again." }, 403);
-  }
+  const token = text(body["cf-turnstile-response"], 2048);
+  const verified = await verifyTurnstile(token, env.TURNSTILE_SECRET_KEY, ip);
+  if (!verified) return json({ success: false, error: "Security check failed. Please complete the verification and try again." }, 403);
 
   const ipHash = await sha256(ip + env.IP_HASH_SALT);
   let recent;
