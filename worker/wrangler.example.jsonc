@@ -1,0 +1,10 @@
+{
+  // Real values are NOT committed. Configure locally before deploy.
+  // secrets: RESEND_API_KEY, IP_HASH_SALT, TURNSTILE_SECRET_KEY (optional; enables backend check when present)
+  // vars: NOTIFY_EMAIL (notification inbox), FROM_EMAIL (e.g. "ExCrop <inquiries@mail.excrop.com>" once the domain is verified in Resend)
+  "name": "excrop-form",
+  "main": "src/index.js",
+  "compatibility_date": "2024-09-01",
+  "routes": [ { "pattern": "excrop.com/api/*", "zone_name": "excrop.com" } ],
+  "d1_databases": [ { "binding": "DB", "database_name": "excrop-db", "database_id": "<D1_DATABASE_ID>" } ]
+}
