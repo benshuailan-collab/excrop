@@ -1258,3 +1258,25 @@ h1,h2,h3{letter-spacing:-.02em}
 .hero{display:block}
 .hero__content{width:min(1280px,100%);margin:0 auto}
 .hero__content>p{max-width:520px}
+
+/* v17 hero per owner preference: full-bleed garlic photo, deep-green
+   gradient from the left so text stays readable, product fills frame. */
+.hero::after{display:none}
+.hero{min-height:720px;background:
+  linear-gradient(90deg,rgba(4,58,33,.94) 0%,rgba(4,58,33,.88) 34%,rgba(4,58,33,.55) 58%,rgba(4,58,33,.18) 100%),
+  url('../images/garlic-bulbs-display-export-quality.jpg');
+  background-size:cover;background-position:center right}
+.hero__title{max-width:680px;font-size:clamp(2.7rem,4.8vw,4.4rem);text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.hero__subtitle{background:rgba(4,58,33,.45);border-color:rgba(255,201,77,.75);color:#ffe1a1;backdrop-filter:blur(4px)}
+.hero__desc{max-width:600px;color:#f2fbf4;text-shadow:0 1px 10px rgba(0,0,0,.35)}
+.hero__actions{max-width:760px}
+.hero .btn--gold,.hero .btn--outline{background:rgba(4,58,33,.35);color:#fff;border:1.5px solid rgba(255,255,255,.75);backdrop-filter:blur(4px)}
+.hero .btn--gold:hover,.hero .btn--outline:hover{background:#fff;color:#065f35}
+.hero__content>p{color:#eafff2;text-shadow:0 1px 10px rgba(0,0,0,.4)}
+.hero__facts{max-width:760px;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.hero__facts strong{color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.4)}
+.hero__facts span{color:#dff5e6}
+@media (max-width:900px){
+  .hero{background:linear-gradient(180deg,rgba(4,58,33,.94) 0%,rgba(4,58,33,.86) 55%,rgba(4,58,33,.55) 100%),url('../images/garlic-bulbs-display-export-quality.jpg');background-size:cover;background-position:center}
+  .hero__facts{grid-template-columns:repeat(2,1fr)}
+}
