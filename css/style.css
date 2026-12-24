@@ -1234,3 +1234,20 @@ h1,h2,h3{letter-spacing:-.02em}
   .process-grid{border-top:none}
   .process-step{border-top:2px solid #d9eadd;padding:20px 0 8px}
 }
+
+/* v14.1 hero split fix: text block always ends before the photo starts,
+   at any viewport width. Photo occupies the right 40% only. */
+.hero{background:#054728;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;top:0;right:0;width:40%;height:100%;
+  background:url('../images/chinese-pure-white-garlic-60mm.jpg') center/cover no-repeat}
+.hero__overlay{display:none}
+.hero__content{position:relative;z-index:2}
+.hero__title{max-width:540px;font-size:clamp(2.5rem,4vw,3.7rem)}
+.hero__subtitle{max-width:520px;white-space:normal;line-height:1.5}
+.hero__desc{max-width:510px}
+.hero__actions{max-width:530px}
+.hero__facts{max-width:520px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:900px){
+  .hero::after{width:100%;opacity:.28}
+  .hero__title,.hero__subtitle,.hero__desc,.hero__actions,.hero__facts{max-width:100%}
+}
