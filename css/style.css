@@ -887,3 +887,98 @@ img{border-radius:0}
 /* Nav CTA contrast fix: .nav a color must not override button text */
 .nav a.btn,.nav a.btn--primary{color:#fff}
 .nav a.btn--primary:hover{color:#fff;background:var(--green-dark)}
+
+/* ===== 2026 Grand Palette v9: deep ink-green + ivory + champagne gold =====
+   Direction: less pale/fresh, more grand and premium. Dark hero carries
+   authority, ivory sections keep it clean, gold is used sparingly for
+   price/CTA accents so the product still leads. */
+:root{
+  --green:#14532d;
+  --green-dark:#0b2e1f;
+  --green-light:#1f6b43;
+  --brown:#14532d;
+  --brown-dark:#0a1f16;
+  --gold:#c9a227;
+  --gold-light:#e8cf8f;
+  --dark:#101613;
+  --light:#faf8f3;
+  --gray:#f1ede2;
+  --gray-dark:#5a655e;
+  --gray-light:#e3ddcd;
+  --shadow:0 14px 36px rgba(10,31,22,.09);
+  --shadow-lg:0 26px 56px rgba(10,31,22,.16);
+}
+body{background:var(--light)}
+.header{background:rgba(250,248,243,.92);box-shadow:0 1px 0 rgba(10,31,22,.09)}
+.logo{color:var(--brown-dark)}
+.logo__icon{background:linear-gradient(145deg,#14532d,#081f15);box-shadow:0 10px 22px rgba(11,46,31,.30)}
+.nav a:hover,.nav a.active{color:var(--green-dark);background:#ece7d8}
+.btn--primary{background:linear-gradient(145deg,#175c36,#0b2e1f);color:#fff}
+.btn--primary:hover{background:linear-gradient(145deg,#1d6b40,#0e3a27);box-shadow:0 14px 28px rgba(11,46,31,.28)}
+.btn--gold{background:#fff;color:var(--green-dark);border-color:rgba(201,162,39,.55)}
+.btn--gold:hover{background:#f6efdb;color:var(--green-dark)}
+.btn--outline{border-color:rgba(20,83,45,.45);color:var(--green-dark)}
+
+/* Hero: deep, grand, cinematic */
+.hero{
+  color:#fff;min-height:680px;
+  background:
+    linear-gradient(90deg,rgba(6,24,16,.97) 0%,rgba(6,24,16,.93) 40%,rgba(6,24,16,.66) 68%,rgba(6,24,16,.34) 100%),
+    url('../images/garlic-bulbs-display-export-quality.jpg');
+  background-size:cover;background-position:center right;
+}
+.hero__overlay{background:radial-gradient(circle at 16% 12%,rgba(201,162,39,.22),transparent 36%),linear-gradient(0deg,rgba(6,24,16,.55),transparent 42%)}
+.hero__title{color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.hero__subtitle{border-color:rgba(201,162,39,.60);background:rgba(201,162,39,.14);color:var(--gold-light)}
+.hero__desc{color:#e2eae3}
+.hero .btn--primary{background:linear-gradient(145deg,#dcbc55,#b8912a);color:#14240f;border-color:rgba(255,255,255,.18)}
+.hero .btn--primary:hover{background:linear-gradient(145deg,#e8ca6d,#c9a227);color:#14240f;box-shadow:0 16px 32px rgba(201,162,39,.30)}
+.hero .btn--gold{background:rgba(255,255,255,.06);color:#fff;border-color:rgba(255,255,255,.55)}
+.hero .btn--gold:hover{background:#fff;color:var(--green-dark)}
+.hero .btn--outline{background:transparent;color:#fff;border-color:rgba(255,255,255,.38)}
+.hero .btn--outline:hover{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.65)}
+
+/* Inner page heroes match the grand dark band */
+.page-hero,.about-hero{
+  color:#fff;border-bottom:3px solid var(--gold);
+  background:linear-gradient(115deg,#06180f 0%,#0b2e1f 55%,#14532d 100%);
+}
+.page-hero h1,.about-hero h1{color:#fff}
+.page-hero p,.about-hero p{color:#d9e4db}
+
+/* Sections: ivory rhythm, ink titles, gold rule */
+.section--alt,.tech-spec-section{background:var(--gray)}
+.section__title{color:var(--brown-dark)}
+.section__header .section__title::after{content:"";display:block;width:64px;height:3px;margin:16px auto 0;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--gold-light))}
+.section__desc{color:#5a655e}
+.product-card,.advantage-card,.stat-card,.cert-badge,.faq-item,.contact-form,.market-card{border-color:rgba(10,31,22,.09)}
+.product-card:hover,.advantage-card:hover{border-color:rgba(201,162,39,.55)}
+.product-card__title{color:var(--brown-dark)}
+.product-card__specs li::before{color:var(--gold)}
+.advantage-card{border-top:3px solid rgba(201,162,39,.65)}
+.advantage-card__icon{color:var(--green)}
+.stat-card__number{color:var(--green-dark)}
+.stat-card__icon{color:var(--gold)}
+
+/* Tables / forms / markets */
+.tech-spec-table thead th{background:#0a1f16;color:#f3e9c8}
+.spec-table th{background:#f1ede2;color:var(--green-dark)}
+.contact-info{background:#f1ede2}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--green);box-shadow:0 0 0 4px rgba(20,83,45,.13)}
+.market-card__header{background:linear-gradient(115deg,#06180f,#14532d);border-bottom:3px solid var(--gold)}
+.country-tag{background:#f1ede2;color:var(--green-dark)}
+
+/* CTA + footer: near-black green, gold action */
+.cta{background:linear-gradient(115deg,#050f0a 0%,#0b2e1f 58%,#14532d 100%);border-top:3px solid var(--gold)}
+.cta h2{color:#fff}
+.cta p{color:#d9e4db;opacity:1}
+.cta .btn--gold{background:linear-gradient(145deg,#dcbc55,#b8912a);color:#14240f;border-color:transparent}
+.cta .btn--gold:hover{background:linear-gradient(145deg,#e8ca6d,#c9a227);color:#14240f}
+.footer{background:#050f0a}
+.footer__col ul li a:hover{color:var(--gold-light)}
+.footer__social a:hover{background:var(--gold);color:#14240f}
+.mobile-cta{background:rgba(250,248,243,.96)}
+
+@media (max-width:768px){
+  .hero{background:linear-gradient(180deg,rgba(6,24,16,.96) 0%,rgba(6,24,16,.90) 58%,rgba(6,24,16,.72) 100%),url('../images/garlic-bulbs-display-export-quality.jpg');background-size:cover;background-position:center}
+}
