@@ -883,3 +883,7 @@ img{border-radius:0}
   *,*::before,*::after{transition:none!important;animation:none!important}
   .fade-in{opacity:1;transform:none}
 }
+
+/* Nav CTA contrast fix: .nav a color must not override button text */
+.nav a.btn,.nav a.btn--primary{color:#fff}
+.nav a.btn--primary:hover{color:#fff;background:var(--green-dark)}
