@@ -1121,3 +1121,55 @@ body{background:#fff}
   .hero{background:linear-gradient(180deg,rgba(4,64,36,.96) 0%,rgba(6,95,53,.90) 55%,rgba(10,140,80,.66) 100%),url('../images/garlic-bulbs-display-export-quality.jpg');background-size:cover;background-position:center}
   .section{padding:64px 0}
 }
+
+/* ===== 2026 Clean v13 =====
+   Simpler and fresher: white space leads, one vivid green, gold only
+   for the main action. Flat surfaces, hairline borders, soft shadow. */
+body{background:#fff;color:#1c2b21}
+.header{background:rgba(255,255,255,.96);box-shadow:0 1px 0 rgba(6,95,53,.08)}
+.btn{box-shadow:none}
+.btn--primary{background:#0a9a55;box-shadow:none}
+.btn--primary:hover{background:#07874a;box-shadow:0 10px 22px rgba(10,154,85,.22)}
+.btn--gold{background:#f5b301;color:#3a2700;box-shadow:none}
+.btn--gold:hover{background:#ffc94d;color:#3a2700}
+.hero{min-height:660px;background:
+  linear-gradient(90deg,rgba(5,71,40,.96) 0%,rgba(5,71,40,.92) 44%,rgba(5,71,40,.45) 72%,rgba(5,71,40,.08) 100%),
+  url('../images/garlic-bulbs-display-export-quality.jpg');
+  background-size:cover;background-position:center right}
+.hero__overlay{background:none}
+.hero__title{font-size:clamp(2.6rem,5vw,4.3rem);text-shadow:none}
+.hero__subtitle{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35);color:#ffe9b0}
+.hero__desc{color:#e6f4ea}
+.hero .btn--primary{background:#f5b301;color:#3a2700;box-shadow:none}
+.hero .btn--primary:hover{background:#ffc94d;color:#3a2700}
+.hero .btn--gold{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.hero .btn--gold:hover{background:#fff;color:#065f35}
+.hero__facts{background:transparent;border:none;gap:28px;backdrop-filter:none}
+.hero__facts div{background:transparent;padding:0;border-left:3px solid #f5b301;padding-left:14px}
+.hero__facts strong{color:#fff;font-size:1.3rem}
+.hero__facts span{color:#cfe8d6}
+.page-hero,.about-hero{background:#065f35;border-bottom:none;padding:76px 0 60px}
+.section{padding:88px 0}
+.section--alt,.tech-spec-section{background:#f6faf7}
+.section__title{font-size:clamp(1.8rem,3vw,2.4rem);color:#0b2e1f}
+.section__header{margin-bottom:40px}
+.section__header .section__title::after{width:48px;height:3px;background:#f5b301}
+.product-card,.advantage-card,.stat-card,.cert-badge,.faq-item,.contact-form,.market-card,.process-step{
+  border:1px solid #e3eee5;border-radius:16px;box-shadow:none;background:#fff}
+.product-card:hover,.advantage-card:hover,.stat-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(6,95,53,.10);border-color:#cfe6d5}
+.advantage-card,.advantage-card:nth-child(even){border-top:1px solid #e3eee5}
+.process-step,.process-step:nth-child(even){border-top:1px solid #e3eee5}
+.process-step span{color:#0a9a55}
+.market-links a{border-color:#d9eadd;background:#fff}
+.market-links a:hover{background:#f2fbf4;border-color:#0a9a55}
+.market-links a.market-links__all{background:#065f35;border-color:#065f35}
+.cta{background:#065f35;border-top:none;padding:80px 0}
+.cta .btn--gold{background:#f5b301;color:#3a2700}
+.footer{background:#052e1b}
+.tech-spec-table thead th{background:#065f35}
+.market-card__header{background:#065f35;border-bottom:none}
+@media (max-width:768px){
+  .hero{background:linear-gradient(180deg,rgba(5,71,40,.95) 0%,rgba(5,71,40,.88) 60%,rgba(5,71,40,.55) 100%),url('../images/garlic-bulbs-display-export-quality.jpg');background-size:cover;background-position:center}
+  .hero__facts{gap:18px}
+  .section{padding:60px 0}
+}
