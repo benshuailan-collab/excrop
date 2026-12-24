@@ -1023,3 +1023,9 @@ body{background:var(--light)}
   .process-grid{grid-template-columns:1fr}
   .section{padding:62px 0}
 }
+.footer-legal{display:flex;justify-content:center;gap:10px;padding:18px 20px 4px;font-size:.86rem;color:rgba(255,255,255,.62)}
+.footer-legal a{color:rgba(255,255,255,.78)}
+.footer-legal a:hover{color:var(--gold-light)}
+/* Responsive tables: never force horizontal page scroll on mobile */
+.tech-spec-table,.spec-table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (min-width:769px){.tech-spec-table,.spec-table{display:table;overflow:visible}}
