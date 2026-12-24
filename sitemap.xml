@@ -408,4 +408,8 @@
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
+  <url><loc>https://excrop.com/garlic-supply/pure-white-garlic-5-5cm-cif-jebel-ali</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://excrop.com/garlic-supply/normal-white-garlic-5-5cm-cfr-manila</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://excrop.com/garlic-supply/normal-white-garlic-cfr-port-klang</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://excrop.com/garlic-supply/pure-white-garlic-6cm-cif-jeddah</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>
