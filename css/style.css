@@ -1251,3 +1251,10 @@ h1,h2,h3{letter-spacing:-.02em}
   .hero::after{width:100%;opacity:.28}
   .hero__title,.hero__subtitle,.hero__desc,.hero__actions,.hero__facts{max-width:100%}
 }
+
+/* v14.2 root-cause fix: .hero was display:flex, which shrink-wrapped and
+   centered the content column mid-screen. Block layout + full-width
+   container aligns hero text with the nav/container edge. */
+.hero{display:block}
+.hero__content{width:min(1280px,100%);margin:0 auto}
+.hero__content>p{max-width:520px}
