@@ -147,16 +147,73 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
+  // Prefill inquiry forms from product-page links, e.g. ?variety=Pure%20White&size=5.5cm
+  (function prefillInquiryForms() {
+    const params = new URLSearchParams(window.location.search);
+    const fields = {
+      variety: 'Variety',
+      size: 'Size',
+      packing: 'Packing',
+      quantity: 'Quantity',
+      destination: 'Destination_Port',
+      incoterms: 'Incoterms'
+    };
+    document.querySelectorAll('#contactForm, #quoteForm').forEach(function (form) {
+      Object.keys(fields).forEach(function (param) {
+        const value = params.get(param);
+        if (!value) return;
+        const field = form.querySelector('[name="' + fields[param] + '"]');
+        if (!field) return;
+        if (field.tagName === 'SELECT') {
+          const hasOption = Array.from(field.options).some(function (option) { return option.value === value; });
+          if (hasOption) field.value = value;
+        } else {
+          field.value = value;
+        }
+      });
+    });
+  })();
+
+  function structuredInquiryData(form, formType) {
+    const formData = new FormData(form);
+    const get = function (key) { return String(formData.get(key) || '').trim(); };
+    const detail = [
+      'Company: ' + get('Company'),
+      'Phone / WhatsApp: ' + get('Phone'),
+      'Garlic Variety: ' + get('Variety'),
+      'Size: ' + get('Size'),
+      'Packing: ' + get('Packing'),
+      'Quantity: ' + get('Quantity'),
+      'Destination Port: ' + get('Destination_Port'),
+      'Incoterms: ' + get('Incoterms'),
+      'Additional Requirements: ' + get('Message')
+    ].join('\n');
+    return {
+      name: get('Name'),
+      email: get('Email'),
+      message: detail,
+      company: get('Company'),
+      whatsapp: get('Phone'),
+      product: get('Variety'),
+      size: get('Size'),
+      packing: get('Packing'),
+      quantity: get('Quantity'),
+      destination: get('Destination_Port'),
+      incoterm: get('Incoterms'),
+      fax_number_check: get('fax_number_check'),
+      'cf-turnstile-response': get('cf-turnstile-response'),
+      page_url: window.location.href,
+      form_type: formType
+    };
+  }
+
   // General contact form
   const contactForm = document.querySelector('#contactForm');
   if (contactForm) {
     contactForm.addEventListener('submit', function (event) {
       event.preventDefault();
       if (!contactForm.reportValidity()) return;
-      const formData = new FormData(contactForm);
-      const data = Object.fromEntries(formData.entries());
-      data.form_type = 'contact';
-      data.page_url = window.location.href;
+      const data = structuredInquiryData(contactForm, 'contact');
       const button = contactForm.querySelector('button[type="submit"]');
       const originalHTML = button ? button.innerHTML : 'Send Inquiry';
       sendInquiry(contactForm, data, button, originalHTML,
@@ -170,36 +227,7 @@ document.addEventListener('DOMContentLoaded', function () {
     quoteForm.addEventListener('submit', function (event) {
       event.preventDefault();
       if (!quoteForm.reportValidity()) return;
-      const formData = new FormData(quoteForm);
-      const get = function (key) { return String(formData.get(key) || '').trim(); };
-      const detail = [
-        'Company: ' + get('Company'),
-        'Phone / WhatsApp: ' + get('Phone'),
-        'Garlic Variety: ' + get('Variety'),
-        'Size: ' + get('Size'),
-        'Packing: ' + get('Packing'),
-        'Quantity: ' + get('Quantity'),
-        'Destination Port: ' + get('Destination_Port'),
-        'Incoterms: ' + get('Incoterms'),
-        'Additional Requirements: ' + get('Message')
-      ].join('\n');
-      const data = {
-        name: get('Name'),
-        email: get('Email'),
-        message: detail,
-        company: get('Company'),
-        whatsapp: get('Phone'),
-        product: get('Variety'),
-        size: get('Size'),
-        packing: get('Packing'),
-        quantity: get('Quantity'),
-        destination: get('Destination_Port'),
-        incoterm: get('Incoterms'),
-        fax_number_check: get('fax_number_check'),
-        'cf-turnstile-response': get('cf-turnstile-response'),
-        page_url: window.location.href,
-        form_type: 'price_quote'
-      };
+      const data = structuredInquiryData(quoteForm, 'price_quote');
       const button = quoteForm.querySelector('button[type="submit"]');
       const originalHTML = button ? button.innerHTML : 'Send Quote Request';
       sendInquiry(quoteForm, data, button, originalHTML,
