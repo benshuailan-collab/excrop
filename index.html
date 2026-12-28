@@ -25,7 +25,7 @@
   <meta name="twitter:image" content="https://excrop.com/images/china-garlic-farm.jpg">
 
   <!-- 样式与字体资源加载优化 -->
-  <link rel="stylesheet" href="css/style.css?v=18">
+  <link rel="stylesheet" href="css/style.css?v=19">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -136,7 +136,7 @@
 </header>
 
 <!-- Hero -->
-<section class="hero">
+<section class="hero hero--grand">
   <div class="hero__overlay"></div>
   <div class="container hero__content">
     <span class="eyebrow eyebrow--light">ExCrop · Heneng International Trade Group</span>
@@ -146,9 +146,7 @@
     <div class="hero__actions">
       <a href="garlic-price" class="btn btn--primary btn--lg">Request a Firm Quote</a>
       <a href="https://wa.me/8613658980612?text=Hello%20ExCrop%2C%20I%20need%20a%20garlic%20quote.%20Variety%3A%20___%20Size%3A%20___%20Packing%3A%20___%20Quantity%3A%201%20x%2040ft%20reefer%20Destination%20port%3A%20___" target="_blank" rel="noopener" class="btn btn--gold btn--lg">WhatsApp Your Specification</a>
-      <a href="products" class="btn btn--outline btn--lg">View Products</a>
     </div>
-    <p style="margin-top:16px;font-size:.95rem;opacity:.9;">Standard first-order payment: 30% T/T deposit + 70% T/T before loading.</p>
     <div class="hero__facts" aria-label="Shipment facts">
       <div><strong>28MT</strong><span>Approx. per 40ft reefer MOQ</span></div>
       <div><strong>4.5–6.0cm+</strong><span>Normal White · Pure White</span></div>
@@ -158,50 +156,85 @@
   </div>
 </section>
 
+<!-- About (split, image-led) -->
+<section class="section about-split">
+  <div class="container about-split__grid">
+    <div class="about-split__copy fade-in">
+      <span class="eyebrow">About ExCrop</span>
+      <h2>Fresh Garlic from Shandong,<br>Supplied Container by Container</h2>
+      <p class="about-split__lead">ExCrop is the garlic export brand of Heneng International Trade Group (Shandong) Co., Ltd., a garlic exporter based in Shandong, China, established in 2022. We supply importers, wholesalers, distributors and supermarket supply chains with full-container programmes — confirmed specification, confirmed packing, confirmed documents, every shipment.</p>
+      <ul class="about-split__facts">
+        <li><strong>Normal White &amp; Pure White</strong><span>4.5cm / 5.0cm / 5.5cm / 6.0cm+</span></li>
+        <li><strong>1 x 40ft Reefer MOQ</strong><span>Approx. 28MT per container</span></li>
+        <li><strong>FOB Qingdao · CFR · CIF</strong><span>Destination port quotations</span></li>
+        <li><strong>CO + Phytosanitary</strong><span>Export documents available</span></li>
+      </ul>
+      <p class="about-split__terms">Standard first-order payment: 30% T/T deposit + 70% T/T before loading. Packing in 2.5–20kg mesh bags or 10kg cartons, custom packing and brand printing available.</p>
+      <div class="about-split__actions">
+        <a href="about" class="btn btn--primary btn--lg">Read More</a>
+        <a href="contact" class="btn btn--outline btn--lg">Request a Firm Quote</a>
+      </div>
+    </div>
+    <figure class="about-split__media fade-in">
+      <img class="about-split__img-main" src="images/garlic-10kg-mesh-bag-packing.jpg" alt="Pure White garlic bulbs packed for export from Shandong, China" width="1080" height="1440" loading="lazy">
+      <img class="about-split__img-inset" src="images/fresh-garlic-cloves.jpg" alt="Fresh garlic bulb and cloves, Normal White variety" width="800" height="800" loading="lazy">
+      <figcaption>Shandong, China — origin and export packing</figcaption>
+    </figure>
+  </div>
+</section>
+
 <!-- Featured Products -->
 <section class="section">
   <div class="container">
     <div class="section__header fade-in">
-      <span class="eyebrow">Export Products</span>
-      <h2 class="section__title">Our Core Products</h2>
+      <span class="eyebrow">Featured Products</span>
+      <h2 class="section__title">Fresh Garlic, Export Grades</h2>
       <p class="section__desc">Fresh garlic export from Shandong, China — specifications confirmed for each order</p>
     </div>
-    <div class="products-grid">
-      <div class="product-card fade-in">
-        <img class="product-card__img" src="images/chinese-normal-white-garlic-55mm.jpg" alt="Normal White Garlic 5.5cm in 10kg Mesh Bag for Export from Shandong China" title="Normal White Garlic - Export Grade from Shandong" width="800" height="600" loading="lazy">
-        <div class="product-card__body">
-          <span class="product-card__tag">Volume Trade · Mesh Bags &amp; Cartons</span>
-          <h3 class="product-card__title">Normal White Garlic</h3>
-          <p class="product-card__desc">Natural white skin with slight purple stripes, strong pungent flavor. Widely traded across Africa and Southeast Asia.</p>
-          <ul class="product-card__specs">
-            <li>Size: 4.5cm / 5.0cm / 5.5cm / 6.0cm+</li>
-            <li>Packing: 10kg cartons; 2.5–20kg mesh bags</li>
-            <li>MOQ: 1 x 40HQ Reefer (28MT)</li>
-          </ul>
-          <div class="product-card__actions">
-            <a href="products/normal-white-garlic" class="btn btn--primary">View Specifications</a>
-            <a href="garlic-price?variety=Normal%20White" class="btn btn--outline">Get a Firm Quote</a>
-          </div>
-        </div>
-      </div>
-      <div class="product-card fade-in">
-        <img class="product-card__img" src="images/chinese-pure-white-garlic-60mm.jpg" alt="Pure White Garlic 6.0cm Premium Grade in Mesh Bag Wholesale from China Garlic Supplier" title="Pure White Garlic - Premium Export Grade" width="800" height="600" loading="lazy">
-        <div class="product-card__body">
-          <span class="product-card__tag">Premium Appearance · Cartons &amp; Mesh Bags</span>
-          <h3 class="product-card__title">Pure White Garlic</h3>
-          <p class="product-card__desc">Pure white skin, premium appearance. Highly preferred in Middle East market.</p>
-          <ul class="product-card__specs">
-            <li>Size: 4.5cm / 5.0cm / 5.5cm / 6.0cm+</li>
-            <li>Packing: 10kg cartons or 2.5–20kg mesh bags</li>
-            <li>MOQ: 1 x 40HQ Reefer (28MT)</li>
-          </ul>
-          <div class="product-card__actions">
-            <a href="products/pure-white-garlic" class="btn btn--primary">View Specifications</a>
-            <a href="garlic-price?variety=Pure%20White" class="btn btn--outline">Get a Firm Quote</a>
-          </div>
-        </div>
-      </div>
+    <div class="featured-grid">
+      <a class="featured-card fade-in" href="products/normal-white-garlic">
+        <img src="images/chinese-normal-white-garlic-55mm.jpg" alt="Normal White Garlic 5.5cm for export from Shandong, China" width="800" height="600" loading="lazy">
+        <span class="featured-card__shade"></span>
+        <span class="featured-card__body">
+          <span class="featured-card__tag">Volume Trade</span>
+          <span class="featured-card__title">Normal White Garlic</span>
+          <span class="featured-card__spec">4.5–6.0cm+ · Mesh bags &amp; cartons · 1 x 40ft reefer</span>
+          <span class="featured-card__link">View Specifications →</span>
+        </span>
+      </a>
+      <a class="featured-card fade-in" href="products/pure-white-garlic">
+        <img src="images/chinese-pure-white-garlic-60mm.jpg" alt="Pure White Garlic 6.0cm premium grade in carton, wholesale from China" width="800" height="600" loading="lazy">
+        <span class="featured-card__shade"></span>
+        <span class="featured-card__body">
+          <span class="featured-card__tag">Premium Appearance</span>
+          <span class="featured-card__title">Pure White Garlic</span>
+          <span class="featured-card__spec">4.5–6.0cm+ · 10kg cartons &amp; mesh bags · 1 x 40ft reefer</span>
+          <span class="featured-card__link">View Specifications →</span>
+        </span>
+      </a>
+      <a class="featured-card fade-in" href="garlic-supply/private-label-garlic-supplier">
+        <img src="images/garlic-10kg-mesh-bag-packing.jpg" alt="Garlic export packing in mesh bags and cartons with custom brand printing" width="1080" height="1440" loading="lazy">
+        <span class="featured-card__shade"></span>
+        <span class="featured-card__body">
+          <span class="featured-card__tag">Custom Packing</span>
+          <span class="featured-card__title">Private Label Garlic</span>
+          <span class="featured-card__spec">2.5–20kg mesh bags · 10kg cartons · Brand printing</span>
+          <span class="featured-card__link">Packing Options →</span>
+        </span>
+      </a>
+      <a class="featured-card fade-in" href="garlic-supply/garlic-size-grades-wholesale">
+        <img src="images/fresh-garlic-cloves.jpg" alt="Fresh garlic bulb and cloves showing size grade quality" width="800" height="800" loading="lazy">
+        <span class="featured-card__shade"></span>
+        <span class="featured-card__body">
+          <span class="featured-card__tag">Size Grades</span>
+          <span class="featured-card__title">4.5cm to 6.0cm+</span>
+          <span class="featured-card__spec">Four export grades · Confirmed per order</span>
+          <span class="featured-card__link">Size Guide →</span>
+        </span>
+      </a>
     </div>
+    <p class="featured-more fade-in"><a href="products" class="btn btn--outline btn--lg">Check All Products</a>
+    <a href="garlic-price" class="btn btn--gold btn--lg">Get a Firm Quote</a></p>
   </div>
 </section>
 
@@ -209,7 +242,7 @@
 <section class="section">
   <div class="container feature-split">
     <figure class="feature-split__media fade-in">
-      <img src="images/garlic-10kg-mesh-bag-packing.jpg" alt="Fresh garlic packed in 10kg mesh bags for reefer container export from Shandong, China" width="1080" height="1440" loading="lazy">
+      <img src="images/chinese-pure-white-garlic-60mm.jpg" alt="Pure White garlic packed in cartons for reefer container export from Shandong, China" width="800" height="600" loading="lazy">
       <figcaption>Export packing — mesh bags and cartons, custom brand printing available</figcaption>
     </figure>
     <div class="fade-in">
@@ -288,15 +321,18 @@
   </div>
 </section>
 
-<!-- Global markets -->
-<section class="section section--alt">
+<!-- Worldwide reach -->
+<section class="worldwide">
   <div class="container">
-    <div class="section__header fade-in">
-      <span class="eyebrow">Global Markets</span>
-      <h2 class="section__title">Supplying Buyers Worldwide</h2>
-      <p class="section__desc">Market pages with port, packing and quotation guidance for major garlic-importing countries.</p>
+    <div class="worldwide__head fade-in">
+      <span class="eyebrow eyebrow--light">Worldwide</span>
+      <h2>Supplying Garlic Buyers Worldwide</h2>
+      <p>Full-container programmes from Qingdao to destination ports across Southeast Asia, the Middle East, Europe, Africa and Latin America — specification, packing and documents confirmed for each market.</p>
     </div>
-    <div class="market-links fade-in">
+    <ul class="worldwide__regions fade-in">
+      <li>Southeast Asia</li><li>Middle East</li><li>Europe</li><li>Africa</li><li>Latin America</li><li>South Asia</li>
+    </ul>
+    <div class="market-links market-links--dark fade-in">
       <a href="markets/malaysia">Malaysia</a><a href="markets/indonesia">Indonesia</a><a href="markets/uae">UAE</a><a href="markets/saudi-arabia">Saudi Arabia</a><a href="markets/philippines">Philippines</a><a href="markets/vietnam">Vietnam</a><a href="markets/bangladesh">Bangladesh</a><a href="markets/brazil">Brazil</a><a href="markets/nigeria">Nigeria</a><a href="markets/egypt">Egypt</a><a href="markets/south-africa">South Africa</a><a href="markets/kenya">Kenya</a><a href="markets/pakistan">Pakistan</a><a href="markets" class="market-links__all">All Markets →</a>
     </div>
   </div>
