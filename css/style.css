@@ -1983,3 +1983,257 @@ body .kb-section-sub{color:var(--ink-2)}
   .worldwide__actions .btn{width:100%}
   .worldwide__terms{font-size:1rem;line-height:1.7}
 }
+
+/* =====================================================================
+   ExCrop v21 — Bright fresh palette (2026-12-29)
+   User feedback: previous deep-pine palette too dark. Direction:
+   bright produce-brand freshness (Dole / Driscoll's / Waha light feel):
+   white + pale green sections, vivid fresh green primary, warm bright
+   gold sparingly, soft charcoal-green text. Layout/type unchanged;
+   colors, overlays and shadows only.
+   ===================================================================== */
+:root{
+  --pine-950:#175c36; --pine-900:#1a7f4b; --pine-800:#1e8f53;
+  --pine-700:#22a35a; --pine-600:#2aa864; --pine-500:#4cbb7d;
+  --ivory:#ffffff; --ivory-2:#f0f8f0; --paper:#ffffff;
+  --gold:#d9a441; --gold-2:#f2c96b; --gold-ink:#4a3205;
+  --ink:#1c2b22; --ink-2:#42544a; --ink-3:#68796e;
+  --line:#e3ead9; --line-green:#d3e8d5;
+  --green:#1a7f4b; --green-dark:#175c36; --green-light:#22a35a;
+  --brown:#1a7f4b; --brown-dark:#175c36;
+  --dark:var(--ink); --light:#ffffff; --gray:var(--ivory-2);
+  --gray-dark:var(--ink-3); --gray-light:var(--line);
+  --shadow:0 1px 2px rgba(26,127,75,.05),0 12px 32px rgba(26,127,75,.08);
+  --shadow-lg:0 2px 4px rgba(26,127,75,.06),0 28px 56px rgba(26,127,75,.14);
+}
+body{background:#ffffff;color:var(--ink)}
+::selection{background:#f7dfa8;color:#175c36}
+h1,h2,h3{color:#175c36}
+a:focus-visible,button:focus-visible,input:focus-visible,
+select:focus-visible,textarea:focus-visible{outline:3px solid rgba(217,164,65,.55)}
+.eyebrow{color:#1a7f4b}
+.eyebrow--light{color:#ffe9b0}
+
+/* Header: clean white glass */
+.header{background:rgba(255,255,255,.94);box-shadow:0 1px 0 rgba(26,127,75,.12)}
+.logo{color:#175c36}
+.logo__icon{color:#ffe9b0;background:linear-gradient(150deg,#22a35a,#1a7f4b);
+  box-shadow:0 8px 20px rgba(26,127,75,.30)}
+.nav a{color:#42544a}
+.nav a:not(.btn):hover,.nav a.active{color:#175c36}
+.menu-toggle{color:#1a7f4b}
+@media (max-width:920px){
+  .nav{background:rgba(255,255,255,.98);box-shadow:0 24px 44px rgba(26,127,75,.16)}
+}
+
+/* Buttons: vivid fresh green / bright gold */
+.btn--primary{background:#1a7f4b;color:#fff;box-shadow:0 10px 24px rgba(26,127,75,.28)}
+.btn--primary:hover{background:#146c3e;color:#fff;box-shadow:0 16px 32px rgba(26,127,75,.34)}
+.btn--gold{background:linear-gradient(150deg,#f2c96b,#d9a441);color:#4a3205;
+  box-shadow:0 10px 24px rgba(217,164,65,.34)}
+.btn--gold:hover{background:linear-gradient(150deg,#f7d98c,#e2b254);color:#4a3205;
+  box-shadow:0 16px 32px rgba(217,164,65,.40)}
+.btn--outline{border-color:rgba(26,127,75,.45);color:#1a7f4b;background:#fff}
+.btn--outline:hover{background:#1a7f4b;border-color:#1a7f4b;color:#fff}
+.nav a.btn--primary{color:#fff}
+.nav a.btn--primary:hover{background:#146c3e;color:#fff}
+
+/* Hero: garlic vivid, lighter fresh-green overlay, white text + shadow */
+.hero{background:
+    linear-gradient(90deg,rgba(18,84,48,.74) 0%,rgba(18,84,48,.56) 36%,rgba(18,84,48,.24) 62%,rgba(18,84,48,.05) 100%),
+    linear-gradient(0deg,rgba(18,84,48,.38) 0%,transparent 36%),
+    url('../images/garlic-bulbs-display-export-quality.jpg');
+  background-size:cover;background-position:center right;background-repeat:no-repeat}
+.hero--grand{background:
+    linear-gradient(90deg,rgba(18,84,48,.72) 0%,rgba(18,84,48,.52) 34%,rgba(18,84,48,.20) 62%,rgba(18,84,48,.04) 100%),
+    linear-gradient(0deg,rgba(18,84,48,.42) 0%,transparent 40%),
+    url('../images/garlic-bulbs-display-export-quality.jpg');
+  background-size:cover;background-position:center right;background-repeat:no-repeat}
+.hero__overlay{background:radial-gradient(ellipse 60% 50% at 12% 8%,rgba(242,201,107,.22),transparent 60%)}
+.hero__title{color:#fff;text-shadow:0 2px 26px rgba(10,50,28,.55),0 1px 6px rgba(10,50,28,.45)}
+.hero__subtitle{border-color:rgba(242,201,107,.8);background:rgba(18,84,48,.38);color:#ffe9b0}
+.hero__desc{color:#ffffff;text-shadow:0 1px 14px rgba(10,50,28,.6)}
+.hero .btn--primary{background:linear-gradient(150deg,#f2c96b,#d9a441);color:#4a3205;
+  box-shadow:0 14px 32px rgba(217,164,65,.40)}
+.hero .btn--primary:hover{background:linear-gradient(150deg,#f7d98c,#e2b254);color:#4a3205}
+.hero .btn--gold,.hero .btn--outline{background:rgba(255,255,255,.14);color:#fff;
+  border:1.5px solid rgba(255,255,255,.75)}
+.hero .btn--gold:hover,.hero .btn--outline:hover{background:#fff;color:#146c3e;border-color:#fff}
+.hero__content>p{color:#f2f8f0;text-shadow:0 1px 12px rgba(10,50,28,.6)}
+.hero__facts{border-top-color:rgba(255,255,255,.4);border-bottom-color:rgba(255,255,255,.4)}
+.hero__facts div+div{border-left-color:rgba(255,255,255,.28)}
+.hero__facts strong{color:#fff;text-shadow:0 1px 10px rgba(10,50,28,.55)}
+.hero__facts span{color:#e6f2e4;text-shadow:0 1px 8px rgba(10,50,28,.55)}
+@media (max-width:768px){
+  .hero{background:
+      linear-gradient(180deg,rgba(18,84,48,.78) 0%,rgba(18,84,48,.62) 55%,rgba(18,84,48,.40) 100%),
+      url('../images/garlic-bulbs-display-export-quality.jpg');
+    background-size:cover;background-position:center}
+}
+
+/* Buyer strip: pale green */
+.buyer-strip{background:#eaf6ec;color:#175c36;border-bottom:2px solid #d9a441}
+.buyer-strip__label{color:#1a7f4b}
+
+/* Inner page heroes: light fresh gradient, dark text */
+.page-hero,.about-hero,body .price-hero,body .kb-hero{color:var(--ink);
+  border-bottom:3px solid #d9a441;
+  background:
+    radial-gradient(ellipse 55% 90% at 88% 0%,rgba(242,201,107,.28),transparent 60%),
+    linear-gradient(118deg,#eaf6ec 0%,#f7fbf4 55%,#ffffff 130%)}
+.page-hero h1,.about-hero h1,body .price-hero h1,body .kb-hero h1{color:#175c36}
+.page-hero p,.about-hero p,body .price-hero p,body .kb-hero p{color:#42544a}
+.page-hero .eyebrow,.about-hero .eyebrow,body .price-hero .eyebrow,body .kb-hero .eyebrow{color:#1a7f4b}
+
+/* Sections: white / pale green alternate */
+.section{background:#ffffff}
+.section--alt,.tech-spec-section,.stats{background:#f0f8f0}
+.about-split{background:#ffffff}
+.section__title{color:#175c36}
+.about-split__img-inset{border-color:#ffffff}
+.about-split__media figcaption{background:linear-gradient(0deg,rgba(18,84,48,.72),transparent)}
+.feature-split__media figcaption{background:linear-gradient(0deg,rgba(18,84,48,.72),transparent)}
+.about-split__facts strong{color:#175c36}
+.check-list li::before{background:#1a7f4b;color:#ffe9b0}
+.check-list strong{color:#175c36}
+
+/* Cards */
+.product-card,.advantage-card,.stat-card,.cert-badge,.market-card,
+.faq-item,body .kb-card{background:#ffffff;border-color:#e3ead9}
+.product-card:hover,.advantage-card:hover,body .kb-card:hover{border-color:rgba(217,164,65,.65)}
+.product-card__tag{color:#1a7f4b;border-color:#d3e8d5;background:#eef7ee}
+.product-card__title{color:#175c36}
+.product-card__specs li::before{color:#d9a441}
+.advantage-card__icon{background:#eef7ee;border-color:#d3e8d5;color:#1a7f4b}
+.advantage-card h3,.faq-item__header,body .kb-card h3,body .kb-section-title{color:#175c36}
+.faq-item__header:hover{color:#1a7f4b}
+.stat-card__number{color:#1a7f4b}
+.stat-card__icon{color:#d9a441}
+.cert-badge h4,.timeline-item h3{color:#175c36}
+.timeline-item::before{background:#22a35a;border-color:#ffffff;box-shadow:0 0 0 2px #d9a441}
+.map-placeholder{background:#f0f8f0;border-color:#d3e8d5}
+
+/* Featured product overlay cards: lighter fresh shade */
+.featured-card{background:#1a7f4b}
+.featured-card__shade{background:linear-gradient(0deg,rgba(18,84,48,.88) 0%,rgba(18,84,48,.38) 42%,transparent 68%)}
+.featured-card__tag{color:#ffe9b0;border-color:rgba(242,201,107,.7);background:rgba(18,84,48,.35)}
+.featured-card__spec{color:#eaf5e8}
+.featured-card__link{color:#ffe9b0}
+
+/* Process / markets */
+.process-grid{border-top-color:#22a35a}
+.process-step span{color:#d9a441}
+.process-step h3{color:#175c36}
+@media (max-width:768px){.process-step,.process-step+.process-step{border-top-color:#22a35a}}
+.market-links a{color:#175c36;border-bottom-color:#e3ead9}
+.market-links a::after{color:#d9a441}
+.market-links a:hover{background:#f0f8f0;color:#146c3e}
+.market-links a.market-links__all{color:#1a7f4b}
+.market-card__header{background:linear-gradient(118deg,#22a35a,#1a7f4b 140%);border-bottom-color:#d9a441}
+.country-tag{background:#eef7ee;color:#175c36;border-color:#d3e8d5}
+
+/* Tables / banners */
+.spec-table th{background:#eef7ee;color:#175c36}
+.tech-spec-table thead th,body .spec-price-table thead th{background:#1a7f4b;color:#ffffff}
+.tech-spec-table tbody tr:nth-child(even) td{background:#f7fbf4}
+.tech-spec-table tbody td:first-child{color:#175c36}
+.tech-spec-table tbody tr:hover td,body .spec-price-table tbody tr:hover{background:#eef7ee}
+body .spec-price-table .price-tag{color:#1a7f4b}
+body .moq-banner{background:linear-gradient(120deg,#22a35a,#1a7f4b);border-bottom-color:#d9a441}
+body .moq-banner p{color:#eaf5e8}
+
+/* Forms / contact */
+.contact-info{background:linear-gradient(160deg,#22a35a,#175c36);color:#ffffff}
+.contact-info__item h4{color:#ffe9b0}
+.contact-info__item p{color:#ffffff}
+.contact-info .icon,.contact-info svg{color:#ffe9b0}
+.contact-form,body .quote-form{background:#ffffff;border-color:#e3ead9}
+.form-group label,body .quote-form label{color:#175c36}
+.form-group input,.form-group select,.form-group textarea,
+body .quote-form input,body .quote-form select,body .quote-form textarea{
+  border-color:#cfdfc9;background:#ffffff}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus,
+body .quote-form input:focus,body .quote-form select:focus,body .quote-form textarea:focus{
+  border-color:#22a35a;box-shadow:0 0 0 4px rgba(34,163,90,.16)}
+body .quote-form .submit-btn{background:#1a7f4b;box-shadow:0 12px 26px rgba(26,127,75,.28)}
+body .quote-form .submit-btn:hover{background:#146c3e}
+.form-success{background:#eef7ee;border-color:#22a35a}
+.form-success h3{color:#175c36}
+.contact-social h4,.contact-langs h4{color:#ffe9b0}
+.contact-social__links a{background:rgba(255,255,255,.16);color:#ffe9b0}
+.contact-social__links a:hover{background:#d9a441;color:#4a3205}
+.contact-langs__badges span{background:rgba(255,255,255,.16);color:#ffffff;
+  border-color:rgba(255,255,255,.3)}
+
+/* Worldwide / global coverage: light panel, green dotted map, gold lanes */
+.worldwide{color:var(--ink);border-top:3px solid #d9a441;
+  background:
+    radial-gradient(ellipse 55% 90% at 88% 0%,rgba(242,201,107,.30),transparent 60%),
+    radial-gradient(ellipse 45% 80% at 6% 100%,rgba(76,187,125,.22),transparent 62%),
+    linear-gradient(118deg,#f4faf2 0%,#eaf6ec 55%,#ffffff 135%)}
+.worldwide__head .eyebrow{color:#1a7f4b}
+.worldwide__head h2{color:#175c36}
+.worldwide__head p{color:#42544a}
+.worldwide__regions li{color:#175c36;border-color:rgba(26,127,75,.4);background:#ffffff}
+.market-links--dark a{color:#175c36;border-bottom-color:#d3e8d5}
+.market-links--dark a:hover{background:#ffffff;color:#146c3e}
+.market-links--dark a.market-links__all{color:#1a7f4b}
+.worldwide__map{border-color:#d3e8d5;background:#ffffff;
+  box-shadow:0 24px 56px rgba(26,127,75,.14),inset 0 1px 0 #ffffff}
+.worldwide__map figcaption{color:#68796e}
+#wwDots circle{fill:rgba(26,127,75,.42)}
+.ww-land polygon{stroke:rgba(26,127,75,.35)}
+.ww-arc{stroke:rgba(217,164,65,.85)}
+.ww-port__halo{fill:rgba(217,164,65,.22)}
+.ww-port__dot{fill:#d9a441}
+.ww-origin__halo{fill:rgba(217,164,65,.25);stroke:rgba(217,164,65,.65)}
+.ww-origin__dot{fill:#ffffff;stroke:#d9a441}
+.ww-label{fill:#42544a}
+.ww-label--origin{fill:#146c3e}
+.ww-region{border-color:#d3e8d5;background:#ffffff;
+  box-shadow:0 10px 28px rgba(26,127,75,.08)}
+.ww-region:hover{border-color:rgba(217,164,65,.7);background:#ffffff;
+  box-shadow:0 18px 40px rgba(26,127,75,.14)}
+.ww-region__no{color:#d9a441}
+.ww-region h3{color:#175c36}
+.ww-region p{color:#42544a}
+.ww-region__ports{border-top-color:#e3ead9;color:#146c3e}
+.ww-region__links a{border-color:rgba(26,127,75,.4);color:#175c36;background:#f0f8f0}
+.ww-region__links a:hover{background:#1a7f4b;color:#ffffff}
+.worldwide__terms{color:#175c36}
+.worldwide__terms span{color:#d9a441}
+.btn--ghost-light{background:#ffffff;color:#1a7f4b;border:1.5px solid rgba(26,127,75,.5)}
+.btn--ghost-light:hover{background:#1a7f4b;border-color:#1a7f4b;color:#ffffff}
+
+/* CTA: light fresh band */
+.cta{color:var(--ink);border-top:3px solid #d9a441;
+  background:
+    radial-gradient(ellipse 60% 100% at 50% 0%,rgba(242,201,107,.32),transparent 62%),
+    linear-gradient(118deg,#eaf6ec 0%,#f7fbf4 55%,#ffffff 135%)}
+.cta h2{color:#175c36}
+.cta p{color:#42544a}
+.cta .eyebrow--light{color:#1a7f4b}
+.cta .btn--gold{background:linear-gradient(150deg,#f2c96b,#d9a441);color:#4a3205}
+
+/* Knowledge-page inline dark CTA sections -> fresh green */
+section.section[style*="#0c2b21"]{
+  background:linear-gradient(118deg,#22a35a,#1a7f4b)!important}
+
+/* Footer: medium fresh green anchor, not near-black */
+.footer{background:linear-gradient(180deg,#1e8f53,#175c36);color:rgba(255,255,255,.88)}
+.footer__col h4{color:#ffffff}
+.footer__col ul li a{color:rgba(255,255,255,.88)}
+.footer__col ul li a:hover{color:#ffe9b0}
+.footer__contact li svg{color:#f2c96b}
+.footer__social a{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.25);
+  color:rgba(255,255,255,.9)}
+.footer__social a:hover{background:#d9a441;color:#4a3205}
+.lang-badge{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.25);
+  color:rgba(255,255,255,.9)}
+.footer__bottom{border-top-color:rgba(255,255,255,.25);color:rgba(255,255,255,.75)}
+.footer-legal{color:rgba(255,255,255,.75)}
+.footer-legal a{color:rgba(255,255,255,.9)}
+.footer-legal a:hover{color:#ffe9b0}
+
+/* Mobile CTA bar */
+.mobile-cta{background:rgba(255,255,255,.96);box-shadow:0 -12px 32px rgba(26,127,75,.16)}
