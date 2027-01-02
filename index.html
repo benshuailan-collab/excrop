@@ -25,7 +25,7 @@
   <meta name="twitter:image" content="https://excrop.com/images/china-garlic-farm.jpg">
 
   <!-- 样式与字体资源加载优化 -->
-  <link rel="stylesheet" href="css/style.css?v=21">
+  <link rel="stylesheet" href="css/style.css?v=map2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -306,10 +306,18 @@
     <figure class="worldwide__map fade-in">
       <svg viewBox="0 18 1000 402" role="img" aria-label="Stylized world map showing shipment lanes from Qingdao to destination ports in Southeast Asia, the Middle East, Europe, Africa, Latin America and South Asia">
         <defs>
-          <pattern id="wwDots" width="11" height="11" patternUnits="userSpaceOnUse">
-            <circle cx="2.2" cy="2.2" r="2.2" fill="rgba(174,205,182,.5)"/>
-          </pattern>
+          <linearGradient id="wwOcean" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f2f8f1"/><stop offset="1" stop-color="#e6f3e8"/>
+          </linearGradient>
+          <linearGradient id="wwLane" x1="1" y1="0" x2="0" y2="0">
+            <stop offset="0" stop-color="#1a7f4b"/><stop offset="1" stop-color="#d9a441"/>
+          </linearGradient>
         </defs>
+        <rect class="ww-ocean" x="0" y="18" width="1000" height="402" rx="18"/>
+        <g class="ww-graticule" aria-hidden="true">
+          <path d="M0,110 Q500,78 1000,110"/><path d="M0,205 Q500,173 1000,205"/><path d="M0,300 Q500,268 1000,300"/>
+          <path d="M200,18 Q228,220 200,420"/><path d="M450,18 Q478,220 450,420"/><path d="M700,18 Q728,220 700,420"/>
+        </g>
         <g class="ww-land">
           <polygon points="33,67 61,53 111,56 144,56 175,58 208,61 236,58 256,67 272,67 283,78 300,78 319,83 333,97 319,111 333,122 317,128 306,133 300,139 294,142 289,153 289,161 278,164 275,178 278,181 272,172 267,167 258,167 253,169 247,169 239,169 231,178 231,189 239,200 250,192 258,192 256,206 269,225 281,225 286,231 269,208 258,214 244,208 231,206 217,200 208,194 200,186 194,183 183,169 175,158 164,153 161,144 156,133 156,119 144,108 131,94 111,83 78,83 50,81 39,83"/>
           <polygon points="372,83 394,78 417,61 439,56 444,39 422,28 375,28 347,39 350,56 356,72"/>
@@ -325,35 +333,34 @@
           <polygon points="833,200 839,206 839,217 844,222 850,231 844,231 839,222 833,214"/>
         </g>
         <g class="ww-arcs">
-                    <path class="ww-arc" d="M834,150 Q673,60 512,106"/>
-          <path class="ww-arc" d="M834,150 Q743,104 653,181"/>
-          <path class="ww-arc" d="M834,150 Q760,104 686,181"/>
-          <path class="ww-arc" d="M834,150 Q808,104 782,242"/>
-          <path class="ww-arc" d="M834,150 Q835,104 836,209"/>
-          <path class="ww-arc" d="M834,150 Q643,104 452,209"/>
-          <path class="ww-arc" d="M834,150 Q722,104 610,261"/>
-          <path class="ww-arc" d="M834,150 Q602,104 371,316"/>
+          <path class="ww-arc" d="M834,150 C720,58 610,52 512,106"/>
+          <path class="ww-arc" d="M834,150 C760,96 700,128 653,181"/>
+          <path class="ww-arc" d="M834,150 C790,118 738,140 686,181"/>
+          <path class="ww-arc" d="M834,150 C830,182 806,214 782,242"/>
+          <path class="ww-arc" d="M834,150 C842,172 840,190 836,209"/>
+          <path class="ww-arc" d="M834,150 C680,72 540,118 452,209"/>
+          <path class="ww-arc" d="M834,150 C760,190 680,232 610,261"/>
+          <path class="ww-arc" d="M834,150 C640,120 470,210 371,316"/>
         </g>
-                <g class="ww-port"><circle class="ww-port__halo" cx="512" cy="106" r="7"/><circle class="ww-port__dot" cx="512" cy="106" r="3.2"/><text class="ww-label" x="504" y="96" text-anchor="end">Rotterdam</text></g>
-        <g class="ww-port"><circle class="ww-port__halo" cx="501" cy="107" r="7"/><circle class="ww-port__dot" cx="501" cy="107" r="3.2"/></g>
-        <g class="ww-port"><circle class="ww-port__halo" cx="609" cy="190" r="7"/><circle class="ww-port__dot" cx="609" cy="190" r="3.2"/><text class="ww-label" x="601" y="194" text-anchor="end">Jeddah</text></g>
-        <g class="ww-port"><circle class="ww-port__halo" cx="653" cy="181" r="7"/><circle class="ww-port__dot" cx="653" cy="181" r="3.2"/><text class="ww-label" x="661" y="173" text-anchor="start">Jebel Ali</text></g>
-        <g class="ww-port"><circle class="ww-port__halo" cx="686" cy="181" r="7"/><circle class="ww-port__dot" cx="686" cy="181" r="3.2"/><text class="ww-label" x="686" y="201" text-anchor="middle">Karachi</text></g>
-        <g class="ww-port"><circle class="ww-port__halo" cx="755" cy="188" r="7"/><circle class="ww-port__dot" cx="755" cy="188" r="3.2"/><text class="ww-label" x="755" y="177" text-anchor="middle">Chattogram</text></g>
-        <g class="ww-port"><circle class="ww-port__halo" cx="782" cy="242" r="7"/><circle class="ww-port__dot" cx="782" cy="242" r="3.2"/><text class="ww-label" x="774" y="256" text-anchor="end">Port Klang</text></g>
-        <g class="ww-port"><circle class="ww-port__halo" cx="796" cy="220" r="7"/><circle class="ww-port__dot" cx="796" cy="220" r="3.2"/></g>
-        <g class="ww-port"><circle class="ww-port__halo" cx="797" cy="267" r="7"/><circle class="ww-port__dot" cx="797" cy="267" r="3.2"/><text class="ww-label" x="805" y="281" text-anchor="start">Jakarta</text></g>
-        <g class="ww-port"><circle class="ww-port__halo" cx="836" cy="209" r="7"/><circle class="ww-port__dot" cx="836" cy="209" r="3.2"/><text class="ww-label" x="845" y="213" text-anchor="start">Manila</text></g>
-        <g class="ww-port"><circle class="ww-port__halo" cx="583" cy="163" r="7"/><circle class="ww-port__dot" cx="583" cy="163" r="3.2"/></g>
-        <g class="ww-port"><circle class="ww-port__halo" cx="509" cy="232" r="7"/><circle class="ww-port__dot" cx="509" cy="232" r="3.2"/><text class="ww-label" x="501" y="246" text-anchor="end">Lagos</text></g>
-        <g class="ww-port"><circle class="ww-port__halo" cx="452" cy="209" r="7"/><circle class="ww-port__dot" cx="452" cy="209" r="3.2"/><text class="ww-label" x="444" y="213" text-anchor="end">Dakar</text></g>
-        <g class="ww-port"><circle class="ww-port__halo" cx="610" cy="261" r="7"/><circle class="ww-port__dot" cx="610" cy="261" r="3.2"/><text class="ww-label" x="619" y="273" text-anchor="start">Mombasa</text></g>
-        <g class="ww-port"><circle class="ww-port__halo" cx="586" cy="333" r="7"/><circle class="ww-port__dot" cx="586" cy="333" r="3.2"/><text class="ww-label" x="595" y="337" text-anchor="start">Durban</text></g>
-        <g class="ww-port"><circle class="ww-port__halo" cx="371" cy="316" r="7"/><circle class="ww-port__dot" cx="371" cy="316" r="3.2"/><text class="ww-label" x="363" y="330" text-anchor="end">Santos</text></g>
+                <g class="ww-ports">
+          <g class="ww-port"><circle class="ww-port__halo" cx="512" cy="106" r="8"/><circle class="ww-port__dot" cx="512" cy="106" r="3.6"/><text class="ww-label" x="500" y="94" text-anchor="end">Rotterdam</text></g>
+          <g class="ww-port"><circle class="ww-port__halo" cx="609" cy="190" r="8"/><circle class="ww-port__dot" cx="609" cy="190" r="3.6"/><text class="ww-label" x="597" y="210" text-anchor="end">Jeddah</text></g>
+          <g class="ww-port"><circle class="ww-port__halo" cx="653" cy="181" r="7"/><circle class="ww-port__dot" cx="653" cy="181" r="3"/></g>
+          <g class="ww-port"><circle class="ww-port__halo" cx="686" cy="181" r="8"/><circle class="ww-port__dot" cx="686" cy="181" r="3.6"/><text class="ww-label" x="686" y="166" text-anchor="middle">Karachi</text></g>
+          <g class="ww-port"><circle class="ww-port__halo" cx="755" cy="188" r="7"/><circle class="ww-port__dot" cx="755" cy="188" r="3"/></g>
+          <g class="ww-port"><circle class="ww-port__halo" cx="782" cy="242" r="8"/><circle class="ww-port__dot" cx="782" cy="242" r="3.6"/><text class="ww-label" x="768" y="264" text-anchor="end">Port Klang</text></g>
+          <g class="ww-port"><circle class="ww-port__halo" cx="797" cy="267" r="7"/><circle class="ww-port__dot" cx="797" cy="267" r="3"/></g>
+          <g class="ww-port"><circle class="ww-port__halo" cx="836" cy="209" r="8"/><circle class="ww-port__dot" cx="836" cy="209" r="3.6"/><text class="ww-label" x="850" y="226" text-anchor="start">Manila</text></g>
+          <g class="ww-port"><circle class="ww-port__halo" cx="509" cy="232" r="7"/><circle class="ww-port__dot" cx="509" cy="232" r="3"/></g>
+          <g class="ww-port"><circle class="ww-port__halo" cx="452" cy="209" r="8"/><circle class="ww-port__dot" cx="452" cy="209" r="3.6"/><text class="ww-label" x="438" y="204" text-anchor="end">Dakar</text></g>
+          <g class="ww-port"><circle class="ww-port__halo" cx="610" cy="261" r="7"/><circle class="ww-port__dot" cx="610" cy="261" r="3"/></g>
+          <g class="ww-port"><circle class="ww-port__halo" cx="586" cy="333" r="7"/><circle class="ww-port__dot" cx="586" cy="333" r="3"/></g>
+          <g class="ww-port"><circle class="ww-port__halo" cx="371" cy="316" r="8"/><circle class="ww-port__dot" cx="371" cy="316" r="3.6"/><text class="ww-label" x="371" y="340" text-anchor="middle">Santos</text></g>
+        </g>
         <g class="ww-origin">
           <circle class="ww-origin__halo" cx="834" cy="150" r="13"/>
           <circle class="ww-origin__dot" cx="834" cy="150" r="4.6"/>
-          <text class="ww-label ww-label--origin" x="846" y="140">Qingdao</text>
+          <rect class="ww-origin__pill" x="848" y="126" width="86" height="26" rx="13"/><text class="ww-label ww-label--origin" x="891" y="144" text-anchor="middle">Qingdao</text>
         </g>
       </svg>
       <figcaption>Shipment lanes from Qingdao — FOB Qingdao, CFR and CIF destination port, 40ft reefer containers.</figcaption>

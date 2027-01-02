@@ -2237,3 +2237,19 @@ section.section[style*="#0c2b21"]{
 
 /* Mobile CTA bar */
 .mobile-cta{background:rgba(255,255,255,.96);box-shadow:0 -12px 32px rgba(26,127,75,.16)}
+
+/* Worldwide map v2 (2027-01-02): solid continents, clear lanes, no label overlap */
+.worldwide__map{padding:28px 28px 20px;border-radius:28px;border:1px solid #cfe6d2;
+  background:linear-gradient(160deg,#ffffff,#f4faf2);box-shadow:0 30px 70px rgba(23,92,54,.16)}
+.ww-ocean{fill:url(#wwOcean)}
+.ww-graticule path{fill:none;stroke:rgba(26,127,75,.10);stroke-width:1}
+.ww-land polygon{fill:#cfe8d4;stroke:#1a7f4b;stroke-width:1.3;stroke-linejoin:round}
+.ww-arc{fill:none;stroke:url(#wwLane);stroke-width:1.7;stroke-linecap:round;stroke-dasharray:none;opacity:.72}
+.ww-port__halo{fill:rgba(217,164,65,.28)}
+.ww-port__dot{fill:#c9972f;stroke:#fff;stroke-width:1.4}
+.ww-label{font-size:13.5px;font-weight:700;fill:#175c36;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.ww-origin__halo{fill:rgba(26,127,75,.16);stroke:rgba(26,127,75,.55);stroke-width:1.2}
+.ww-origin__dot{fill:#1a7f4b;stroke:#f2c96b;stroke-width:3}
+.ww-origin__pill{fill:#175c36}
+.ww-label--origin{font-size:14px;font-weight:800;fill:#fff;stroke:none}
+@media(max-width:760px){.worldwide__map{padding:16px 10px 14px}.ww-label{display:none}.ww-label--origin{display:block}}
